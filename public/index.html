@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Egészséges Illóolajok</title>
+</head>
+
+<body style="background: var(--grad-electric-cyan);">
+    <nav class="navbar navbar-expand-md navbar-light p-0" style="background: var(--grad-cyan-purple);z-index: 255;">
+        <div class="container-fluid p-0 d-flex align-items-center">
+            <div style="display: flex; border: 2px solid grey; margin: 3px; margin-bottom: 5px;"
+                class="navbar-toggler me-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <div class="d-md-block logo" onclick="ShowMainPage()"></div>
+                <strong class="d-md-none"
+                    style="margin-left: 10px; margin-right: 10px; transform: translateY(33%);">Menü</strong>
+            </div>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav flex-row-lg me-auto ms-4">
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" onclick="ShowMainPage()">Főoldal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" onclick="ShowPogoPage()">Bogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" onclick="ShowEduPage()">Termékek</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" onclick="ShowProfilePage()">Profil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" onclick="ShowItoviPage()">iTOVi</a>
+                    </li>
+                </ul>
+                <ul class="ms-md-0 navbar-nav flex-row-lg me-3" style="margin-left: 20px;">
+                    <li class="nav-item">
+                        <a class="reglog-toggle nav-link text-white px-3" onclick="Reg()"
+                            id="regbutton">Regisztráció</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="reglog-toggle nav-link text-white px-3" onclick="Log()"
+                            id="logbutton">Bejelentkezés</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-3" onclick="LogOut()" id="logoutbutton">Kijelentkezés</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class=" container-fluid p-0" id="main-page">
+        <!-- PORTRAITS -->
+        <div class="col-12 text-center py-2" style="padding: 1rem;">
+            <h3>🌿 Információ, támogatás és közösség egy helyen 🌿</h3>
+            <p>Ez a felület jelenleg kizárólag a csapatunk tagjai számára elérhető...</p>
+        </div>
+        <div class="row g-2 px-2" style="margin-top: 0.25em; margin-bottom: 0.5em;">
+            <div class="col-12 col-md-3">
+                <div class="portrait portrait-1 round"></div>
+            </div>
+            <div class="col-12 col-md-3">
+                <div class="portrait portrait-2 round"></div>
+            </div>
+            <div class="col-12 col-md-3">
+                <div class="portrait portrait-3 round"></div>
+            </div>
+            <div class="col-12 col-md-3">
+                <div class="portrait portrait-4 round"></div>
+            </div>
+        </div>
+        <!-- WIDE IMAGE + BLOCKS -->
+        <div class="container-fluid">
+            <div class="row g-0" style="min-height: 100vh; margin-bottom: 1em;">
+
+                <!-- Image Block -->
+                <!-- On small screens: order-2 (bottom). On md: col-md-8 and order-1 (left) -->
+                <div class="col-12 col-md-8 order-2 order-md-1">
+                    <div class="wide-image round" style="margin: 0.5em; height: 60vh;"></div>
+
+                    <!-- Internal Flex Wrapper for the two blocks -->
+                    <div class="d-flex flex-column flex-md-row g-0">
+
+                        <!-- Light Block -->
+
+                        <div class="color-block light round w-100 w-md-50"
+                            style="min-height: max-content; margin: 0.5em; padding: 1em;">
+                            <br /><br />
+                            <p class="text-dark text-center">Ha még nem vagy regisztrált a csapatunkba, de érzed, hogy
+                                szeretnél többet megtudni a doTERRA világáról, az illóolajok használatáról vagy egy
+                                támogató közösség részévé válnál, szeretettel várjuk a jelentkezésedet. 🤍</p><br />
+                        </div>
+                        <div class="color-block light round w-100 w-md-50"
+                            style="min-height: max-content; margin: 0.5em; padding: 1em">
+                            <h4 class="text-center text-dark">iTOVi</h4>
+                            <p class="text-dark text-center">Az iTOVi egy innovatív wellness eszköz, amely segít
+                                személyre szabottan kiválasztani azokat az illóolajokat és termékeket, amelyek a tested
+                                aktuális igényeihez a legjobban illenek. Gyors, egyszerű és támogatást ad abban, hogy
+                                tudatosabban használd a természet erejét a mindennapokban.</p>
+                        </div>
+                        <!-- Dark Block -->
+                        <div class="color-block dark round w-100 w-md-50"
+                            style="min-height: max-content; margin: 0.5em; padding: 1em;">
+                            <div
+                                style="background-image: url(itovi_icon.jfif); background-size: cover; background-position:center; height:200px;">
+                            </div>
+                            <a href="itovi.jpg" target="_blank">
+                                <div id="itovibutton" class="round">
+                                    <p class="text-center text-dark" style="text-decoration:none;">Tudj meg többet itt
+                                    </p>
+                                </div>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="image-left round h-100 col-md-3 h-100"
+                    style="margin-left: 0.5em; margin-right: 0.5em; background-image: url(headerImage1.jpg); background-position: center; background-size: cover; min-height: 80vh;">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+        </div>
+    </div>
+    </div>
+    <div id="pogo-page" style="height: 0; overflow: hidden;">
+        <div class="container-fluid p-0">
+            <img style="margin-left: 10%; width: 80%;" src="bogo.jpg" alt="">
+            <!--<div class="row g-0" style="min-height: 70vh !important;">
+                <div class="col-3 col-md-12 order-1">
+                    <div class="icon-row" id="iconrow"></div>
+                </div>
+                <div class="col-9 col-md-6 order-2 order-md-1" style="margin-top: 10px;">
+                    <div id="imgcont" class="image_container h-100 round" style="margin-left: 0.5em;"></div>
+                </div>
+                <div class="col-12 col-md-6 d-flex order-3 order-md-2">
+                    <div class="scroll-card flex-fill p-4">
+                        <h2 id="oilnametitle">Olaj 1</h2>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                        </p>
+                    </div>
+                </div>-->
+        </div>
+    </div>
+    </div>
+    <div id="edu-page" style="height: 0; overflow: hidden;">
+        <div style="padding: 5px; margin-left: 5px; margin-right: 5px;">
+            <input type="text" id="eduSearchInput" placeholder="Keresés név vagy tartalom alapján..."
+                style="width: 100%; padding: 8px;margin: 0; border: 2px solid black; color: black; border-radius: 3px;">
+            <div id="eduCategoryFilter"></div>
+        </div>
+        <div id="edudatalist"></div>
+        <div class="col-12 text-center py-2" style="padding: 1rem;">
+            <h4>Mindig fejlődünk, mindig frissülünk
+                Ez a felület egy élő tudásközpont, amely a doTERRA újdonságaival, termékeivel és csapatunk
+                tapasztalataival együtt folyamatosan fejlődik. Az itt megjelenő tartalmak rendszeresen frissülnek,
+                kiegészülnek és bővülnek annak érdekében, hogy a lehető legértékesebb információkat biztosítsák
+                számodra.</h4>
+        </div>
+    </div>
+    <div id="profile-page"
+        style="display: none; height: 0; overflow: hidden; max-width: 500px; margin: 2rem auto; padding: 1rem;">
+        <div
+            style="background: var(--grad-cyan-purple-radial, #1a1a2e); padding: 2rem; border-radius: 10px; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            <h2 style="text-align: center; margin-bottom: 1.5rem;">Profil</h2>
+
+            <!-- User Info Display -->
+            <div
+                style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                <p style="margin-bottom: 0.5rem;"><strong>Név:</strong> <span id="profileName">-</span></p>
+                <p style="margin-bottom: 0.5rem;"><strong>Email:</strong> <span id="profileEmail">-</span></p>
+                <p style="margin-bottom: 0.5rem;"><strong>Szerepkör:</strong> <span id="profileRole">-</span></p>
+                <p style="margin-bottom: 0;"><strong>Hírlevél státusz:</strong> <span id="profileSubscribed">-</span>
+                </p>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.2); margin-bottom: 1.5rem;">
+
+            <!-- Change Password Form -->
+            <h4 style="text-align: center; margin-bottom: 1rem;">Jelszó Módosítása</h4>
+            <form id="changePasswordForm" onsubmit="ChangePassword(event)">
+                <div style="position: relative; margin-bottom: 0.7em;">
+                    <input type="password" id="currentPassword" placeholder="Jelenlegi jelszó" required
+                        style="width: 100%; color: black; padding: 0.4rem; padding-right: 35px; border-radius: 4px; border: 1px solid #ccc;">
+                    <button type="button" class="toggle-password-btn" onclick="togglePassword('currentPassword', this)"
+                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; width: auto !important; padding: 0;">👁️</button>
+                </div>
+
+                <div style="position: relative; margin-bottom: 0.7em;">
+                    <input type="password" id="newPassword" placeholder="Új jelszó (min. 8 karakter)" required
+                        style="width: 100%; color: black; padding: 0.4rem; padding-right: 35px; border-radius: 4px; border: 1px solid #ccc;">
+                    <button type="button" class="toggle-password-btn" onclick="togglePassword('newPassword', this)"
+                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; width: auto !important; padding: 0;">👁️</button>
+                </div>
+
+                <div style="position: relative; margin-bottom: 1.2em;">
+                    <input type="password" id="confirmNewPassword" placeholder="Új jelszó megerősítése" required
+                        style="width: 100%; color: black; padding: 0.4rem; padding-right: 35px; border-radius: 4px; border: 1px solid #ccc;">
+                    <button type="button" class="toggle-password-btn"
+                        onclick="togglePassword('confirmNewPassword', this)"
+                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; width: auto !important; padding: 0;">👁️</button>
+                </div>
+
+                <button type="submit"
+                    style="width: 100%; padding: 0.6rem; background: #03ccff; color: black; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">
+                    Jelszó Mentése
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-3 col-12 px-0" id="reglog"
+        style="display: block; top:20vh;height: 0; z-index:256; overflow: hidden; background: transparent;">
+        <h2 id="reglogtitle" style="text-align: center;color: white;"></h2>
+        <input type="text" id="nameinput" placeholder="Teljes név">
+        <input type="email" id="emailinput" placeholder="email">
+
+        <!-- Password field with toggle -->
+        <div style="position: relative; margin: 0 auto 0.7em auto; width: 85%; display: flex; align-items: center;">
+            <input type="password" id="passwordinput" placeholder="jelszó"
+                style="width: 100%; color: black; padding-right: 35px;">
+            <button type="button" class="toggle-password-btn" onclick="togglePassword('passwordinput', this)"
+                style="position: absolute; right: 10px; width: auto !important; height: auto; top: 35%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; z-index: 10; padding: 0;">👁️</button>
+        </div>
+
+        <!-- Confirm Password field with toggle -->
+        <div id="passwordConfirmWrapper"
+            style="position: relative; margin: 0 auto 0 auto; width: 85%; display: flex; align-items: center;">
+            <input type="password" id="passwordconfirminput" placeholder="jelszó újra"
+                style="width: 100%; margin: 0; color: black; padding-right: 35px;">
+            <button type="button" class="toggle-password-btn" onclick="togglePassword('passwordconfirminput', this)"
+                style="position: absolute; right: 10px; width: auto !important; height: auto; top: 35%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; z-index: 10; padding: 0;">👁️</button>
+        </div>
+        <button id="reglogbutton" style="margin-bottom: 1.5em;" onclick="RegLogClick()">aaaa</button>
+    </div>
+    <div id="popup" class="round">
+        <h3 id="popuptitle">title1</h3><button id="popupbutton">🗙</button><br>
+        <p>Deadlights jack lad schooner scallywag dance the hempen jig carouser broadside cable strike colors.</p>
+    </div>
+    <dialog id="customAlert"
+        style="margin: 15px auto 0 auto; background-color: #444; overflow: hidden; border: none; border-radius: 8px; padding: 20px 20px 0 20px; text-align: center;">
+        <p id="alertMessage" style="color: #FFFF;"></p>
+        <button onclick="document.getElementById('customAlert').close()"
+            style="padding: 5px 15px; cursor: pointer; color:#FFFF; background-color: rgb(30, 30, 30); margin-bottom: 1em; padding: 0.5em    2em">OK</button>
+    </dialog>
+    <div class="container my-4" style="position: sticky; bottom: 70px;" id="newsletterSection">
+        <div class="color-block light round p-4 text-center h-100 position-relative">
+            <!-- Close Button -->
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close"
+                onclick="document.getElementById('newsletterSection').style.display='none';">
+            </button>
+
+            <h3 class="text-dark mb-2">📩 Iratkozz fel hírlevelünkre!</h3>
+            <p class="text-dark mb-3">Értesülj elsőként a legújabb információkról, akciókról és doTERRA újdonságokról.
+            </p>
+            <form id="newsletterForm" onsubmit="SubscribeNewsletter(event)" class="row g-2 justify-content-center">
+                <div class="col-12 col-md-4">
+                    <input type="text" id="newsletterName" class="form-control" placeholder="Teljes név" required>
+                </div>
+                <div class="col-12 col-md-4">
+                    <input type="email" id="newsletterEmail" class="form-control" placeholder="Email cím" required>
+                </div>
+                <div class="col-12 col-md-3">
+                    <button type="submit" class="btn btn-dark w-100">Feliratkozás</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <section class="info-banner-wrapper" aria-labelledby="info-banner-heading">
+        <div class="info-banner">
+
+            <!-- Bal oldali egyszerű levél ikon kör alakú háttérben -->
+            <div class="info-banner__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+            </div>
+
+            <!-- Szöveges blokk -->
+            <div class="info-banner__content">
+                <h2 id="info-banner-heading" class="info-banner__title">
+                    🌿 Mindig fejlődünk, mindig frissülünk
+                </h2>
+                <p class="info-banner__description">
+                    Ez a tudásközpont folyamatosan fejlődik a doTERRA újdonságaival, termékeivel és közösségünk
+                    tapasztalataival együtt. Tartalmainkat rendszeresen frissítjük, bővítjük és pontosítjuk, hogy mindig
+                    naprakész és értékes információkat találj egy helyen.
+                </p>
+            </div>
+
+            <!-- Jobb oldali dekoratív levélminták -->
+            <svg class="info-banner__decor" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+                <!-- Nagyobb hátsó levél -->
+                <path
+                    d="M275 35C205 42 145 92 132 162C125 202 142 238 172 258C232 246 278 190 286 122C290 88 284 58 275 35Z"
+                    stroke="currentColor" stroke-width="2" />
+                <path d="M132 275C168 212 214 146 275 35" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" />
+                <path d="M192 178C214 176 234 166 250 152" stroke="currentColor" stroke-width="1.4"
+                    stroke-linecap="round" />
+                <path d="M218 134C236 132 252 124 264 112" stroke="currentColor" stroke-width="1.4"
+                    stroke-linecap="round" />
+                <path d="M182 194C172 174 170 152 174 130" stroke="currentColor" stroke-width="1.4"
+                    stroke-linecap="round" />
+
+                <!-- Kisebb melléklevél -->
+                <path
+                    d="M158 188C118 176 74 188 52 222C42 238 40 256 45 272C82 280 122 264 144 232C154 218 158 202 158 188Z"
+                    stroke="currentColor" stroke-width="1.8" />
+                <path d="M32 284C68 258 108 228 158 188" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" />
+            </svg>
+
+        </div>
+    </section>
+    <footer style="display: flex; gap: 20px;">
+        <p>📩 Vedd fel velünk a kapcsolatot, és segítünk megtalálni a számodra legjobb indulási lehetőséget.</p>
+        <a href="http://instagram.com/" target="_blank" style="color: white;">Instagram</a>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,473 @@
+/* ==RESET== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: white;
+  max-width: 100%;
+  font-family: Candara, Calibri, Segoe, Segoe UI, Optima, Arial, sans-serif;
+}
+
+/* ===COLORS=== */
+:root {
+  --grad-pink-cyan: linear-gradient(180deg,
+      #d403e1 0%,
+      #b85cf2 45%,
+      #03ccff 100%);
+
+  --grad-electric-cyan: linear-gradient(180deg,
+      #03ccff 0%,
+      #6ae1ff 50%,
+      #b7feff 100%);
+
+  --grad-cyan-purple: linear-gradient(300deg,
+      #09bfff 0%,
+      #4fa3d1 50%,
+      #460071 100%);
+
+  --grad-magenta-deep: linear-gradient(180deg,
+      #460071 0%,
+      #6b0fa8 50%,
+      #d403e1 100%);
+
+  --white-to-magenta: linear-gradient(180deg, white 0%, #d403e1 100; );
+
+  --grad-cyan-purple-radial: radial-gradient(circle farthest-corner at center,
+      #09bfff 0%,
+      #4fa3d1 50%,
+      #460071 100%);
+  --grad-electric-cyan-radial: radial-gradient(circle,
+      #b7feff 0%,
+      #6ae1ff 80%,
+      #03ccff 100%);
+  --grad-video-card:
+    linear-gradient(45deg, #460071 0%, #4fa3d1 50%, #09bfff 100%),
+    linear-gradient(225deg, #460071 0%, #4fa3d1 50%, #09bfff 100%);
+  --gold-soft: #e6c87a;
+}
+
+
+/* ===UTILITY=== */
+.round {
+  border-radius: 15px;
+}
+
+#alertMessage {
+  background-color: #444;
+}
+
+#itovibutton {
+  border-radius: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: var(--grad-electric-cyan);
+  color: white;
+  cursor: pointer;
+  background-size: 100%;
+  background-position: center;
+}
+
+/* ===NAV=== */
+.logo {
+  width: 40px;
+  height: 40px;
+  background-image:none;
+  background-color: var(--gold-soft);
+  background-position: center;
+  background-size: cover;
+  border-radius: 50%;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  margin-left: 0;
+}
+
+/* ===PORTRAITS=== */
+.portrait {
+  height: 60vh;
+  background-position: center;
+  background-size: cover;
+  color: transparent;
+  background-repeat: no-repeat;
+}
+
+.portrait-1 {
+  background-image: url("Timi.jpeg");
+}
+
+.portrait-2 {
+  background-image: url("Vivi.jpg");
+  background-size: 135%;
+  background-position-x: 0;
+  background-size: cover;
+
+}
+
+.portrait-3 {
+  background-image: url("Petra.png");
+  background-size: cover;
+  background-position-x: calc(38* -10px);
+}
+
+.portrait-4 {
+  background-image: url("Adél.jpg");
+  background-position-x: calc(60 * -10px);
+}
+
+#popup {
+  padding: 0.5em;
+  background: var(--grad-pink-cyan);
+  width: 30em;
+  max-width: 90%;
+  height: max-content;
+  visibility: collapse;
+  overflow: hidden;
+  display: block;
+  position: sticky;
+  bottom: 4em;
+  left: 50%;
+  transform: translateX(-50%);
+  word-wrap: break-word;
+  z-index: 2000;
+}
+
+#popup button {
+  border-style: none;
+  background: transparent;
+  width: 1em;
+  position: absolute;
+  right: 0.25em;
+}
+
+h3 {
+  display: inline;
+}
+
+
+/* ===IMAGES=== */
+.wide-image {
+  background: url("mainpageoilimage.png") center / cover no-repeat;
+}
+
+.image-left {
+  height: 100%;
+  min-height: 280px;
+  background: #ddd;
+}
+
+#reglog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  /* This keeps the center of the box at the center of the screen */
+  transform: translate(-50%, -7.5%);
+
+  width: 50%;
+  min-width: 300px;
+  max-width: 600px;
+
+  /* Start with hidden properties */
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+
+  /* Important: Ensure the transition only affects the properties you change */
+  transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
+
+  background: var(--grad-cyan-purple-radial);
+  z-index: 2000;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Ensure inputs and buttons inside are visible */
+#reglog input,
+#reglog button {
+  color: black;
+  width: 85%;
+  /* Slightly wider for better looks */
+  margin: 0.5em auto;
+  display: block;
+  /* Simpler centering than margin-left 50% */
+  border-style: none;
+  border-radius: 5px;
+  padding: 0.4em;
+  text-align: center;
+}
+
+#reglogtitle {
+  margin-top: 0.5em;
+}
+
+#reglogbutton {
+  margin-bottom: 1em;
+}
+
+@media (max-width: 769.98px) {
+
+
+  .image-left {
+    display: none;
+  }
+
+  .portrait-1 {
+    background-position-y: -100px;
+  }
+
+  .portrait-2 {
+    background-size: cover;
+    background-position-x: 0px;
+  }
+
+  .portrait-3 {
+    background-size: cover;
+    background-position-x: calc(7 * -10px);
+  }
+
+  .portrait-4 {
+    background-size: cover;
+    background-position-x: calc(32 * -10px);
+  }
+}
+
+/* ===COLOR BLOCKS=== */
+.color-block {
+  height: 120px;
+}
+
+.color-block.light {
+  background: #eee;
+}
+
+.color-block.dark {
+  background: #444;
+}
+
+.box {
+  height: 20vh;
+  aspect-ratio: 1;
+  background-position: center;
+  background-size: cover;
+  cursor: pointer;
+}
+
+.image_container {
+  background: #ccc;
+  background-position: center;
+  background-size: cover;
+}
+
+.scroll-card {
+  overflow-y: auto;
+}
+
+.icon-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  padding: 0.5em;
+}
+
+.icon-row .box {
+  width: 100px;
+  /* fixed width */
+  height: 100px;
+  flex: 0 0 auto;
+  /* disables flex resizing */
+  background-position: center;
+  background-size: cover;
+  cursor: pointer;
+}
+
+.navbar {
+  display: block;
+  position: sticky;
+  top: 0;
+}
+
+footer {
+  height: 2em;
+  text-decoration: none;
+  background: var(--grad-cyan-purple);
+  display: block;
+  position: sticky;
+  bottom: 0;
+  padding-left: 0.5em;
+}
+
+@media (pointer: coarse) {
+  footer {
+    height: auto;
+    /* Matches content height */
+    padding: 1em 0.5em;
+    /* Add vertical padding for better touch spacing */
+    position: static;
+    /* Moves it to the bottom of the document flow */
+  }
+
+  body {
+    width: 100%;
+  }
+}
+
+/*misc => fixing what other stuff breaks:    */
+
+
+/*making hamburger menu animations not trigger when clicking on the trigger on larger sizes*/
+@media (min-width: 768px) {
+  .collapsing {
+    -webkit-transition: none !important;
+    transition: none !important;
+    display: none;
+  }
+
+  .navbar-collapse.collapse {
+    display: flex !important;
+    height: auto !important;
+    transition: none !important;
+  }
+
+  .portrait {
+    height: 75vh;
+  }
+}
+
+
+
+
+/* Külső konténer a footer fölé */
+    .info-banner-wrapper {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      margin-bottom: 1rem;
+    }
+
+    /* Banner kártya */
+    .info-banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      min-height: 240px;
+      padding: 44px 64px;
+      background: linear-gradient(105deg, #F4EEFB 0%, #E7D8F7 100%);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(91, 63, 140, 0.07);
+      overflow: hidden;
+    }
+
+    /* Bal oldali kör alakú levél ikon */
+    .info-banner__icon-box {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(91, 63, 140, 0.08);
+      color: #5B3F8C;
+    }
+
+    .info-banner__icon-box svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    /* Szöveges tartalom */
+    .info-banner__content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+    }
+
+    .info-banner__title {
+      font-size: clamp(26px, 2.8vw, 38px);
+      font-weight: 700;
+      line-height: 1.22;
+      color: #5B3F8C;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .info-banner__description {
+      font-size: clamp(16px, 1.3vw, 19px);
+      font-weight: 400;
+      line-height: 1.6;
+      color: #4B4B4B;
+    }
+
+    /* Jobb oldali halvány dekoratív levélminták */
+    .info-banner__decor {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 360px;
+      height: 360px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.32;
+      color: #A782D4;
+    }
+
+    /* Reszponzív megjelenés tableten és mobilon */
+    @media (max-width: 900px) {
+      .info-banner {
+        padding: 36px 40px;
+        gap: 28px;
+      }
+
+      .info-banner__decor {
+        width: 280px;
+        height: 280px;
+        right: -40px;
+        opacity: 0.22;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .info-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 24px;
+        gap: 20px;
+        min-height: auto;
+        border-radius: 16px;
+      }
+
+      .info-banner__icon-box {
+        width: 64px;
+        height: 64px;
+      }
+
+      .info-banner__icon-box svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .info-banner__title {
+        font-size: 26px;
+        margin-bottom: 10px;
+      }
+
+      .info-banner__description {
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .info-banner__decor {
+        width: 220px;
+        height: 220px;
+        top: auto;
+        bottom: -40px;
+        right: -30px;
+        transform: none;
+        opacity: 0.18;
+      }
+    }
