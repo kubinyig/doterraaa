@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Egészséges Illóolajok</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light p-0" style="background: var(--grad-cyan-purple);">
+  <div class="container-fluid p-0 d-flex align-items-center">
+    <div class="logo ms-3" onclick="ShowMainPage()"></div>
+    <button class="navbar-toggler ms-3" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto ms-4">
+        <li class="nav-item">
+          <a class="nav-link text-white px-3" onclick="ShowMainPage()">Főoldal</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white px-3" onclick="ShowPogoPage()">Bogo</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white px-3" onclick="ShowEduPage()">Oktató videók</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav me-3">
+        <li class="nav-item">
+          <a class="reglog-toggle nav-link text-white px-3" onclick="RegLog('reg')" id="regbutton">Regisztráció</a>
+        </li>
+        <li class="nav-item">
+          <a class="reglog-toggle nav-link text-white px-3" onclick="RegLog('log')" id="logbutton">Bejelentkezés</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
